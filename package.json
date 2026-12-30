@@ -1,14 +1,11 @@
 {
-  "name": "tissuebox-android",
-  "version": "13.12.3",
+  "name": "tissuebox-mobile",
+  "version": "1.1.0",
   "private": true,
-  "description": "TissueBOX Android APK wrapper using Capacitor",
-  "scripts": {
-    "cap:sync": "npx cap sync android"
-  },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
-    "@capacitor/core": "^6.2.0"
+    "@capacitor/core": "^6.2.0",
+    "@capgo/capacitor-native-biometric": "^6.2.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.2.0"
