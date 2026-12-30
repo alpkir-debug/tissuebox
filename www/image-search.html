@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>TissueBOX · Image search</title>
+  <link rel="stylesheet" href="image-search.css">
+  <script src="image-search-utils.js" defer></script><script src="image-search.js" defer></script>
+</head><body><main>
+  <div class="brand"><span>Tissue</span> BOX</div>
+  <h1>Opening Google Lens</h1>
+  <p id="search-status" role="status">Preparing your saved cover…</p>
+  <img id="search-preview" alt="Selected card cover" hidden>
+  <div id="search-fallback" hidden>
+    <p>If the search does not open, save this cover and upload it on Google Lens.</p>
+    <div class="actions"><a id="save-preview" download="tissuebox-preview.jpg">Save cover</a><a href="https://lens.google.com/" target="_blank" rel="noopener noreferrer">Open Google Lens</a></div>
+  </div>
+  <p class="note">Only the selected cover is sent to Google. No video title or link is included.</p>
+</main></body></html>
