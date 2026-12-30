@@ -18,7 +18,7 @@
 
   function safeStorage(type) {
     try {
-      const s = type === "session" ? globalThis.sessionStorage : globalThis.localStorage;
+      const s = globalThis.localStorage;
       const testKey = "__tb_test__";
       s.setItem(testKey, "1");
       s.removeItem(testKey);
@@ -319,11 +319,12 @@
       create(opts, cb) {
         const url = opts?.url || "";
         if (url) {
-          if (/^https?:\/\//i.test(url)) {
-            window.open(url, "_blank", "noopener,noreferrer");
-          } else {
-            window.open(url, "_blank");
+          if (/popup\.html|index\.html/i.test(url) && !/^https?:\/\/(?!localhost)/i.test(url)) {
+            // Do not open a broken blank WebView window for internal Library page on mobile
+            if (typeof cb === "function") cb({ ...fakeTab(), url });
+            return Promise.resolve({ ...fakeTab(), url });
           }
+          window.open(url, "_blank", "noopener,noreferrer");
         }
         const t = { ...fakeTab(), url };
         if (typeof cb === "function") cb(t);
