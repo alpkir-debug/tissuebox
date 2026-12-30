@@ -8,6 +8,51 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
+  <!-- FIRST-LAUNCH ONBOARDING (SWIPEABLE) -->
+  <section id="onboarding-view" class="onboarding-view hidden" aria-label="Tanıtım">
+    <div class="onboarding-top">
+      <div class="brand-name"><span class="brand-t">Tissue</span><span class="brand-b">BOX</span></div>
+      <button id="onboarding-skip" type="button" class="onboarding-skip">Atla</button>
+    </div>
+
+    <div id="onboarding-track" class="onboarding-track">
+      <div class="onboarding-slide">
+        <div class="onboarding-hero hero-blue">
+          <img src="icon-blue-128.png" alt="TissueBOX" class="onboarding-logo">
+        </div>
+        <h2>Video kütüphanen tek yerde</h2>
+        <p>Kaydettiğin tüm videolar, önizlemeleri ve bağlantılarıyla her zaman cebinde.</p>
+      </div>
+
+      <div class="onboarding-slide">
+        <div class="onboarding-hero hero-folders">
+          <div class="hero-chip">Tüm Videolar</div>
+          <div class="hero-chip active">Favoriler</div>
+          <div class="hero-chip">İzle Sonra</div>
+        </div>
+        <h2>Soldan açılan klasör menüsü</h2>
+        <p>Sol üstteki menüden veya ekranın sol kenarından sağa kaydırarak klasörlerine anında ulaş.</p>
+      </div>
+
+      <div class="onboarding-slide">
+        <div class="onboarding-hero hero-orange">
+          <img src="icon-128.png" alt="Gizli Kütüphane" class="onboarding-logo">
+        </div>
+        <h2>Normal ve Gizli kütüphane</h2>
+        <p>Özel kütüphanene geçiş yaparken parmak izi doğrulamasıyla ekstra güvenlik sağla.</p>
+      </div>
+    </div>
+
+    <div class="onboarding-bottom">
+      <div id="onboarding-dots" class="onboarding-dots">
+        <span class="ob-dot active"></span>
+        <span class="ob-dot"></span>
+        <span class="ob-dot"></span>
+      </div>
+      <button id="onboarding-next" type="button" class="primary-btn onboarding-next">İleri</button>
+    </div>
+  </section>
+
   <!-- LOGIN VIEW -->
   <section id="login-view" class="login-view hidden" aria-label="Giriş">
     <div class="login-card">

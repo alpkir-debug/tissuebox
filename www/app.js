@@ -6,6 +6,7 @@
   const SUPABASE_KEY = "sb_publishable_Ecx45d3ZilDXdDCyg4IBEA_1wuT8FDJ";
   const SESSION_KEY = "tissuebox_mobile_session_v1";
   const SCOPE_KEY = "tissuebox_mobile_scope_v1";
+  const ONBOARDING_KEY = "tissuebox_onboarding_done_v1";
 
   const state = {
     session: loadSession(),
@@ -127,6 +128,41 @@
     el.classList.remove("hidden");
     if (autoHideMs > 0) {
       setTimeout(() => el.classList.add("hidden"), autoHideMs);
+    }
+  }
+
+  function showOnboarding() {
+    $("login-view").classList.add("hidden");
+    $("app-view").classList.add("hidden");
+    $("onboarding-view").classList.remove("hidden");
+  }
+
+  function finishOnboarding() {
+    try { localStorage.setItem(ONBOARDING_KEY, "1"); } catch (_) {}
+    $("onboarding-view").classList.add("hidden");
+    if (state.session) loadLibrary();
+    else showLogin();
+  }
+
+  async function verifyBiometricForPrivate() {
+    const plugin = globalThis.Capacitor && globalThis.Capacitor.Plugins && globalThis.Capacitor.Plugins.NativeBiometric;
+    if (!plugin || typeof plugin.verifyIdentity !== "function") {
+      return true; // Fallback if running outside native biometric build
+    }
+    try {
+      const avail = typeof plugin.isAvailable === "function" ? await plugin.isAvailable() : { isAvailable: true };
+      if (!avail || avail.isAvailable === false) return true;
+      await plugin.verifyIdentity({
+        reason: "Gizli kütüphaneye geçmek için kimliğini doğrula",
+        title: "Gizli Kütüphane",
+        subtitle: "Parmak izi veya ekran kilidi",
+        negativeButtonText: "İptal",
+        useFallback: true
+      });
+      return true;
+    } catch (_) {
+      showStatus("Parmak izi doğrulaması iptal edildi.", 2500);
+      return false;
     }
   }
 
@@ -524,13 +560,15 @@
     loadLibrary();
   });
 
-  $("scope-private").addEventListener("click", () => {
+  $("scope-private").addEventListener("click", async () => {
     if (state.scope === "private") return;
+    closeDrawer();
+    const ok = await verifyBiometricForPrivate();
+    if (!ok) return;
     state.scope = "private";
     localStorage.setItem(SCOPE_KEY, "private");
     state.thumbs.clear();
     state.selectedFolder = "__all__";
-    closeDrawer();
     loadLibrary();
   });
 
@@ -645,7 +683,32 @@
     }
   });
 
+  // Onboarding controls
+  const obTrack = $("onboarding-track");
+  const obDots = Array.from(document.querySelectorAll("#onboarding-dots .ob-dot"));
+  const obNext = $("onboarding-next");
+  let obIndex = 0;
+
+  function updateObDots(i) {
+    obIndex = Math.max(0, Math.min(2, i));
+    obDots.forEach((d, idx) => d.classList.toggle("active", idx === obIndex));
+    obNext.textContent = obIndex === 2 ? "Başla" : "İleri";
+  }
+
+  obTrack.addEventListener("scroll", () => {
+    const w = obTrack.clientWidth || 1;
+    updateObDots(Math.round(obTrack.scrollLeft / w));
+  }, { passive: true });
+
+  $("onboarding-skip").addEventListener("click", finishOnboarding);
+  obNext.addEventListener("click", () => {
+    if (obIndex >= 2) finishOnboarding();
+    else obTrack.scrollTo({ left: (obIndex + 1) * obTrack.clientWidth, behavior: "smooth" });
+  });
+
   // Boot
-  if (state.session) loadLibrary();
+  const obDone = (() => { try { return localStorage.getItem(ONBOARDING_KEY) === "1"; } catch (_) { return false; } })();
+  if (!obDone) showOnboarding();
+  else if (state.session) loadLibrary();
   else showLogin();
 })();
